@@ -73,13 +73,26 @@ before it ships. It changes only reference files.
 3. Commit only the reference files.
 4. Open a PR against your code PR's branch.
 5. Send the PR link to each webhook consumer that the change affects.
-6. Wait for a webhook consumer to comment "OK".
+6. Wait for the `Webhook consumers OK` status to pass.
 7. Merge the webhook payload test PR into your code PR's branch. Then merge
    your code PR.
 
 The test fails on your code PR until step 7.
 
 `jest -u` does not update a reference file.
+
+### `Webhook consumers OK` status
+
+A workflow sets this status on a PR that changes only reference files.
+
+- The status is pending until a webhook consumer comments "OK".
+- The workflow treats an account without write access to this repo as a
+  webhook consumer.
+- A new push sets the status back to pending.
+- The status does not block the merge.
+
+The workflow also adds the `webhook-payload` label, so a webhook consumer can
+find these PRs.
 
 ## When you add a field type
 
