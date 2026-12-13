@@ -1,0 +1,69 @@
+# Webhook payload test
+
+Webhook consumers parse the webhook payload that FormSG sends. A change to the
+payload can break them.
+
+This test submits one form through the real submission route. It captures the
+webhook, decrypts it with the SDK, and compares the result with a committed
+reference file.
+
+## Reference files
+
+The `reference-files` directory holds one file per payload format and login
+type.
+
+| File                   | Form | Payload format | Login |
+| ---------------------- | ---- | -------------- | ----- |
+| `mrf-v4.no-login.json` | MRF  | V4             | None  |
+
+Each file has two keys.
+
+| Key                | Content                                                   |
+| ------------------ | --------------------------------------------------------- |
+| `webhookBody`      | The JSON body that FormSG posts to the webhook URL.       |
+| `decryptedContent` | What the SDK returns when it decrypts `webhookBody.data`. |
+
+A placeholder in angle brackets replaces each value that differs between test
+runs, e.g. `<submission ID>`.
+
+## What the form holds
+
+- One required field of every field type in `BasicField`, each with an answer.
+  The children field is the exception. See [Limits](#limits).
+- One optional field that the respondent leaves blank.
+- For an MRF form, a workflow with two steps. The test submits the first step.
+
+`helpers/form.ts` defines the fields and the answers.
+
+## When the test fails
+
+The webhook payload differs from a reference file.
+
+1. Decide whether the change is intended. If it is not, fix the code.
+2. If it is intended, update the reference files:
+
+   ```sh
+   UPDATE_WEBHOOK_REFERENCE_FILES=true pnpm test:backend webhook-payload.spec
+   ```
+
+3. Review the diff of each reference file. It shows the change that webhook
+   consumers receive.
+
+`jest -u` does not update a reference file.
+
+## When you add a field type
+
+The test fails until the form holds the new field type.
+
+1. Add the field type and its answer to `helpers/form.ts`.
+2. Update the reference files with the command above.
+
+## Limits
+
+- The form has no children field. The browser fills that field from Myinfo
+  data, which the test does not provide.
+- The test covers the first send. It does not cover retries.
+- The test decrypts with the SDK in this repo. A webhook consumer on an older
+  SDK version can get different decrypted content.
+- S3, the virus scanner, the mail server and the webhook consumer's server are
+  replaced. All other backend code is real.
