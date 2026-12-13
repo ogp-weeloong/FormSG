@@ -12,14 +12,20 @@ reference file.
 The `reference-files` directory holds one file per payload format and login
 type.
 
-| File                   | Form | Payload format | Login               |
-| ---------------------- | ---- | -------------- | ------------------- |
-| `mrf-v4.no-login.json` | MRF  | V4             | None                |
-| `mrf-v4.myinfo.json`   | MRF  | V4             | Singpass (Myinfo)   |
-| `mrf-v4.corppass.json` | MRF  | V4             | Singpass (Corppass) |
-| `mrf-v1.no-login.json` | MRF  | V1             | None                |
-| `mrf-v1.myinfo.json`   | MRF  | V1             | Singpass (Myinfo)   |
-| `mrf-v1.corppass.json` | MRF  | V1             | Singpass (Corppass) |
+| File                       | Form         | Payload format | Login               |
+| -------------------------- | ------------ | -------------- | ------------------- |
+| `mrf-v4.no-login.json`     | MRF          | V4             | None                |
+| `mrf-v4.myinfo.json`       | MRF          | V4             | Singpass (Myinfo)   |
+| `mrf-v4.corppass.json`     | MRF          | V4             | Singpass (Corppass) |
+| `mrf-v1.no-login.json`     | MRF          | V1             | None                |
+| `mrf-v1.myinfo.json`       | MRF          | V1             | Singpass (Myinfo)   |
+| `mrf-v1.corppass.json`     | MRF          | V1             | Singpass (Corppass) |
+| `storage-v1.no-login.json` | Storage mode | V1             | None                |
+| `storage-v1.singpass.json` | Storage mode | V1             | Singpass            |
+| `storage-v1.myinfo.json`   | Storage mode | V1             | Singpass (Myinfo)   |
+| `storage-v1.corppass.json` | Storage mode | V1             | Singpass (Corppass) |
+
+An MRF form does not support Singpass login without Myinfo.
 
 Each file has two keys.
 

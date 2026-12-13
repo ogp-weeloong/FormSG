@@ -3,7 +3,10 @@ import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3'
 import { GrowthBook } from '@growthbook/growthbook'
 import axios, { AxiosResponse } from 'axios'
 import { Express, Router } from 'express'
-import { MULTIRESPONDENT_FORM_SUBMISSION_VERSION } from 'formsg-shared/constants'
+import {
+  MULTIRESPONDENT_FORM_SUBMISSION_VERSION,
+  VIRUS_SCANNER_SUBMISSION_VERSION,
+} from 'formsg-shared/constants'
 import { featureFlags } from 'formsg-shared/constants/feature-flags'
 import { FormFieldDto } from 'formsg-shared/types'
 import mongoose from 'mongoose'
@@ -21,7 +24,10 @@ import {
   ATTACHMENT_FILE_NAME,
 } from './form'
 
-import { createClearSubmissionWithVirusScanningFormDataV4 } from '~features/public-form/utils/createSubmission'
+import {
+  createClearSubmissionWithVirusScanningFormData,
+  createClearSubmissionWithVirusScanningFormDataV4,
+} from '~features/public-form/utils/createSubmission'
 import { FormFieldValues } from '~templates/Field'
 
 const QUARANTINE_KEY = '1b90195b-ce8a-4590-810b-04ebaef8e4dd'
@@ -184,6 +190,28 @@ export const submitMrfFormAndCaptureWebhook = ({
         formFields,
         formInputs: formInputs as FormFieldValues,
         version: MULTIRESPONDENT_FORM_SUBMISSION_VERSION,
+      },
+      QUARANTINE_MAP,
+    ),
+    cookies,
+  })
+
+/** Submits a storage mode form. */
+export const submitStorageFormAndCaptureWebhook = ({
+  app,
+  formId,
+  formFields,
+  formInputs,
+  cookies,
+}: SubmissionArgs): Promise<WebhookBody> =>
+  postAndCaptureWebhook({
+    app,
+    path: `/forms/${formId}/submissions/storage`,
+    formData: createClearSubmissionWithVirusScanningFormData(
+      {
+        formFields,
+        formInputs: formInputs as FormFieldValues,
+        version: VIRUS_SCANNER_SUBMISSION_VERSION,
       },
       QUARANTINE_MAP,
     ),
