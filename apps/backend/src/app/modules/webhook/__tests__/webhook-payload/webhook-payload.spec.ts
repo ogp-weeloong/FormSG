@@ -145,4 +145,18 @@ describe('webhook payload', () => {
       })
     })
   })
+
+  describe('MRF form, V1 format', () => {
+    it.each(MRF_LOGINS)('sends the reference payload (%s)', async (login) => {
+      const content = await sendMrfFirstStep({
+        login,
+        webhook: { url: OTHER_WEBHOOK_URL, webhookFormat: 'v1' },
+        // The backend sends V1 only when the workflow has one step.
+        workflowStepCount: 1,
+        decrypt: sdk.crypto.decrypt,
+      })
+
+      await expectToMatchReferenceFile(`mrf-v1.${login}.json`, content)
+    })
+  })
 })

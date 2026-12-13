@@ -17,6 +17,9 @@ type.
 | `mrf-v4.no-login.json` | MRF  | V4             | None                |
 | `mrf-v4.myinfo.json`   | MRF  | V4             | Singpass (Myinfo)   |
 | `mrf-v4.corppass.json` | MRF  | V4             | Singpass (Corppass) |
+| `mrf-v1.no-login.json` | MRF  | V1             | None                |
+| `mrf-v1.myinfo.json`   | MRF  | V1             | Singpass (Myinfo)   |
+| `mrf-v1.corppass.json` | MRF  | V1             | Singpass (Corppass) |
 
 Each file has two keys.
 
@@ -33,7 +36,10 @@ runs, e.g. `<submission ID>`.
 - One required field of every field type in `BasicField`, each with an answer.
   The children field is the exception. See [Limits](#limits).
 - One optional field that the respondent leaves blank.
-- For an MRF form, a workflow with two steps. The test submits the first step.
+- For an MRF form with V4 format, a workflow with two steps. The test submits
+  the first step.
+- For an MRF form with V1 format, a workflow with one step. FormSG sends V1
+  only for a one-step workflow.
 - For a form with login, the setting that collects the respondent's NRIC, FIN
   or UEN. Without it, the payload holds none of them.
 
