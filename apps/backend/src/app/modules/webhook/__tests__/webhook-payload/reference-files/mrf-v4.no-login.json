@@ -1,0 +1,325 @@
+{
+  "webhookBody": {
+    "data": {
+      "formId": "0000000000000000000000f0",
+      "submissionId": "<submission ID>",
+      "encryptedContent": "<encrypted content>",
+      "encryptedSubmissionSecretKey": "<encrypted submission secret key>",
+      "formFields": {
+        "000000000000000000000001": {
+          "question": "section question",
+          "fieldType": "section"
+        },
+        "000000000000000000000002": {
+          "question": "statement question",
+          "fieldType": "statement"
+        },
+        "000000000000000000000003": {
+          "question": "email question",
+          "fieldType": "email"
+        },
+        "000000000000000000000004": {
+          "question": "mobile question",
+          "fieldType": "mobile"
+        },
+        "000000000000000000000005": {
+          "question": "homeno question",
+          "fieldType": "homeno"
+        },
+        "000000000000000000000006": {
+          "question": "number question",
+          "fieldType": "number"
+        },
+        "000000000000000000000007": {
+          "question": "decimal question",
+          "fieldType": "decimal"
+        },
+        "000000000000000000000008": {
+          "question": "image question",
+          "fieldType": "image"
+        },
+        "000000000000000000000009": {
+          "question": "textfield question",
+          "fieldType": "textfield"
+        },
+        "00000000000000000000000a": {
+          "question": "textarea question",
+          "fieldType": "textarea"
+        },
+        "00000000000000000000000b": {
+          "question": "dropdown question",
+          "fieldType": "dropdown"
+        },
+        "00000000000000000000000c": {
+          "question": "country_region question",
+          "fieldType": "country_region"
+        },
+        "00000000000000000000000d": {
+          "question": "yes_no question",
+          "fieldType": "yes_no"
+        },
+        "00000000000000000000000e": {
+          "question": "checkbox question",
+          "fieldType": "checkbox"
+        },
+        "00000000000000000000000f": {
+          "question": "radiobutton question",
+          "fieldType": "radiobutton"
+        },
+        "000000000000000000000010": {
+          "question": "attachment question",
+          "fieldType": "attachment"
+        },
+        "000000000000000000000011": {
+          "question": "date question",
+          "fieldType": "date"
+        },
+        "000000000000000000000012": {
+          "question": "rating question",
+          "fieldType": "rating"
+        },
+        "000000000000000000000013": {
+          "question": "nric question",
+          "fieldType": "nric"
+        },
+        "000000000000000000000014": {
+          "question": "table question",
+          "fieldType": "table",
+          "subFields": {
+            "0000000000000000000000a1": { "question": "Column 1" },
+            "0000000000000000000000a2": { "question": "Column 2" }
+          }
+        },
+        "000000000000000000000015": {
+          "question": "uen question",
+          "fieldType": "uen"
+        },
+        "000000000000000000000017": {
+          "question": "address question",
+          "fieldType": "address"
+        },
+        "000000000000000000000018": {
+          "question": "signature question",
+          "fieldType": "signature"
+        },
+        "0000000000000000000000b1": {
+          "question": "optional question that the respondent leaves blank",
+          "fieldType": "textfield"
+        }
+      },
+      "version": 4,
+      "created": "<ISO 8601 timestamp>",
+      "attachmentDownloadUrls": {
+        "000000000000000000000010": "<signed S3 URL>"
+      },
+      "paymentContent": {},
+      "workflowContent": {
+        "workflow": [
+          {
+            "emails": [],
+            "_id": "0000000000000000000000e1",
+            "workflow_type": "static",
+            "edit": [
+              "000000000000000000000001",
+              "000000000000000000000002",
+              "000000000000000000000003",
+              "000000000000000000000004",
+              "000000000000000000000005",
+              "000000000000000000000006",
+              "000000000000000000000007",
+              "000000000000000000000008",
+              "000000000000000000000009",
+              "00000000000000000000000a",
+              "00000000000000000000000b",
+              "00000000000000000000000c",
+              "00000000000000000000000d",
+              "00000000000000000000000e",
+              "00000000000000000000000f",
+              "000000000000000000000010",
+              "000000000000000000000011",
+              "000000000000000000000012",
+              "000000000000000000000013",
+              "000000000000000000000014",
+              "000000000000000000000015",
+              "000000000000000000000017",
+              "000000000000000000000018",
+              "0000000000000000000000b1"
+            ]
+          },
+          {
+            "emails": ["approver@example.com"],
+            "_id": "0000000000000000000000e2",
+            "workflow_type": "static",
+            "edit": []
+          }
+        ],
+        "workflowStep": 0,
+        "submittedSteps": [
+          {
+            "isApproval": false,
+            "submittedAt": "<ISO 8601 timestamp>",
+            "nextStepRecipientEmails": ["approver@example.com"]
+          }
+        ]
+      }
+    }
+  },
+  "decryptedContent": {
+    "submissionSecretKey": "<submission secret key>",
+    "responses": {
+      "000000000000000000000003": {
+        "fieldType": "email",
+        "answer": { "value": "respondent@example.com" },
+        "provenance": {},
+        "question": "email question"
+      },
+      "000000000000000000000004": {
+        "fieldType": "mobile",
+        "answer": { "value": "+6598765432" },
+        "provenance": {},
+        "question": "mobile question"
+      },
+      "000000000000000000000005": {
+        "fieldType": "homeno",
+        "answer": { "value": "+6561234567" },
+        "provenance": {},
+        "question": "homeno question"
+      },
+      "000000000000000000000006": {
+        "fieldType": "number",
+        "answer": { "value": "42" },
+        "provenance": {},
+        "question": "number question"
+      },
+      "000000000000000000000007": {
+        "fieldType": "decimal",
+        "answer": { "value": "4.2" },
+        "provenance": {},
+        "question": "decimal question"
+      },
+      "000000000000000000000009": {
+        "fieldType": "textfield",
+        "answer": { "value": "Short answer" },
+        "provenance": {},
+        "question": "textfield question"
+      },
+      "00000000000000000000000a": {
+        "fieldType": "textarea",
+        "answer": { "value": "Long answer\nwith two lines" },
+        "provenance": {},
+        "question": "textarea question"
+      },
+      "00000000000000000000000b": {
+        "fieldType": "dropdown",
+        "answer": { "value": "Option A" },
+        "provenance": {},
+        "question": "dropdown question"
+      },
+      "00000000000000000000000c": {
+        "fieldType": "country_region",
+        "answer": { "value": "SINGAPORE" },
+        "provenance": {},
+        "question": "country_region question"
+      },
+      "00000000000000000000000d": {
+        "fieldType": "yes_no",
+        "answer": { "value": "Yes" },
+        "provenance": {},
+        "question": "yes_no question"
+      },
+      "00000000000000000000000e": {
+        "fieldType": "checkbox",
+        "answer": {
+          "value": ["Option A", "!!FORMSG_INTERNAL_CHECKBOX_OTHERS_VALUE!!"],
+          "othersInput": "Other checkbox answer"
+        },
+        "provenance": {},
+        "question": "checkbox question"
+      },
+      "00000000000000000000000f": {
+        "fieldType": "radiobutton",
+        "answer": { "value": "Other radio answer", "isOthersInput": true },
+        "provenance": {},
+        "question": "radiobutton question"
+      },
+      "000000000000000000000010": {
+        "fieldType": "attachment",
+        "answer": {
+          "value": "document.pdf",
+          "hasBeenScanned": true,
+          "md5Hash": "36d7899e099b7ddb200247306171abfd"
+        },
+        "provenance": {},
+        "question": "attachment question"
+      },
+      "000000000000000000000011": {
+        "fieldType": "date",
+        "answer": { "value": "09/09/2026" },
+        "provenance": {},
+        "question": "date question"
+      },
+      "000000000000000000000012": {
+        "fieldType": "rating",
+        "answer": { "value": "5" },
+        "provenance": {},
+        "question": "rating question"
+      },
+      "000000000000000000000013": {
+        "fieldType": "nric",
+        "answer": { "value": "S1234567D" },
+        "provenance": {},
+        "question": "nric question"
+      },
+      "000000000000000000000014": {
+        "fieldType": "table",
+        "answer": {
+          "<row ID 1>": {
+            "rowNum": 0,
+            "value": {
+              "0000000000000000000000a1": "Row 1 A",
+              "0000000000000000000000a2": "Row 1 B"
+            }
+          },
+          "<row ID 2>": {
+            "rowNum": 1,
+            "value": {
+              "0000000000000000000000a1": "Row 2 A",
+              "0000000000000000000000a2": "Row 2 B"
+            }
+          }
+        },
+        "provenance": {},
+        "question": "table question",
+        "subFields": {
+          "0000000000000000000000a1": { "question": "Column 1" },
+          "0000000000000000000000a2": { "question": "Column 2" }
+        }
+      },
+      "000000000000000000000015": {
+        "fieldType": "uen",
+        "answer": { "value": "T16LL0604C" },
+        "provenance": {},
+        "question": "uen question"
+      },
+      "000000000000000000000017": {
+        "fieldType": "address",
+        "answer": {
+          "postalCode": { "value": "123456" },
+          "blockNumber": { "value": "10" },
+          "streetName": { "value": "Main Street" },
+          "buildingName": { "value": "The Building" },
+          "levelNumber": { "value": "05" },
+          "unitNumber": { "value": "09" }
+        },
+        "provenance": {},
+        "question": "address question"
+      },
+      "000000000000000000000018": {
+        "fieldType": "signature",
+        "answer": { "value": [[[1, 2, 0.5]]], "type": "draw" },
+        "provenance": {},
+        "question": "signature question"
+      }
+    }
+  }
+}

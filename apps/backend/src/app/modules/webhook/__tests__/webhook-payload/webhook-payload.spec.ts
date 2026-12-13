@@ -1,0 +1,123 @@
+/**
+ * Webhook payload test: compares the webhook payload that FormSG sends with
+ * the committed reference files. See the README beside this file.
+ */
+import dbHandler from '__tests__/unit/backend/helpers/jest-db'
+import formsg from '@opengovsg/formsg-sdk'
+import { ObjectId } from 'bson'
+import {
+  BasicField,
+  FormFieldDto,
+  FormStatus,
+  FormWebhookFormat,
+  WorkflowType,
+} from 'formsg-shared/types'
+
+import {
+  buildFormFields,
+  buildFormInputs,
+  COVERED_FIELD_TYPES,
+  FIELD_TYPES_NOT_COVERED,
+  FORM_ID,
+  NEXT_STEP_EMAIL,
+  WORKFLOW_STEP_IDS,
+} from './helpers/form'
+import {
+  expectToMatchReferenceFile,
+  toReferenceContent,
+} from './helpers/reference-file'
+import {
+  createTestApp,
+  stubExternalServices,
+  submitMrfFormAndCaptureWebhook,
+} from './helpers/submission'
+
+jest.mock('axios')
+jest.mock('src/app/modules/webhook/webhook.validation')
+// The frontend code that builds the submission reads the SDK mode from here.
+jest.mock('~/env', () => ({ env: { formsgSdkMode: 'test' } }))
+
+const PLUMBER_WEBHOOK_URL = 'https://plumber.gov.sg/webhooks/reference'
+const OTHER_WEBHOOK_URL = 'https://webhook-consumer.example/webhook'
+
+const app = createTestApp()
+// The SDK as a webhook consumer uses it.
+const sdk = formsg({ mode: 'test' })
+
+describe('webhook payload', () => {
+  beforeAll(async () => await dbHandler.connect())
+  beforeEach(() => stubExternalServices())
+  afterEach(async () => {
+    await dbHandler.clearDatabase()
+    jest.restoreAllMocks()
+    jest.clearAllMocks()
+  })
+  afterAll(async () => await dbHandler.closeDatabase())
+
+  it('covers every field type', () => {
+    expect([...COVERED_FIELD_TYPES, ...FIELD_TYPES_NOT_COVERED].sort()).toEqual(
+      Object.values(BasicField).sort(),
+    )
+  })
+
+  describe('MRF form, V4 format', () => {
+    const sendFirstStep = async (webhook: {
+      url: string
+      webhookFormat?: FormWebhookFormat
+    }) => {
+      const formKeys = sdk.crypto.generate()
+      const fields = buildFormFields(COVERED_FIELD_TYPES)
+      const { form } = await dbHandler.insertMultirespondentForm({
+        formId: new ObjectId(FORM_ID) as never,
+        formOptions: {
+          status: FormStatus.Public,
+          hasCaptcha: false,
+          publicKey: formKeys.publicKey,
+          form_fields: fields,
+          workflow: [
+            {
+              _id: WORKFLOW_STEP_IDS[0],
+              workflow_type: WorkflowType.Static,
+              emails: [],
+              edit: fields.map((field) => field._id),
+            },
+            {
+              _id: WORKFLOW_STEP_IDS[1],
+              workflow_type: WorkflowType.Static,
+              emails: [NEXT_STEP_EMAIL],
+              edit: [],
+            },
+          ],
+          webhook: { ...webhook, isRetryEnabled: false },
+        } as never,
+      })
+
+      const webhookBody = await submitMrfFormAndCaptureWebhook({
+        app,
+        formId: FORM_ID,
+        // The browser receives the form fields as JSON.
+        formFields: JSON.parse(
+          JSON.stringify(form.form_fields),
+        ) as FormFieldDto[],
+        formInputs: buildFormInputs(COVERED_FIELD_TYPES),
+      })
+      const decryptedContent = sdk.cryptoV4.decrypt(
+        formKeys.secretKey,
+        webhookBody.data as never,
+      )
+      return toReferenceContent({ webhookBody, decryptedContent })
+    }
+
+    it.each([
+      ['a Plumber webhook URL', { url: PLUMBER_WEBHOOK_URL }],
+      [
+        'any other webhook URL',
+        { url: OTHER_WEBHOOK_URL, webhookFormat: 'v4' as const },
+      ],
+    ])('sends the reference payload to %s (no login)', async (_, webhook) => {
+      const content = await sendFirstStep(webhook)
+
+      await expectToMatchReferenceFile('mrf-v4.no-login.json', content)
+    })
+  })
+})
