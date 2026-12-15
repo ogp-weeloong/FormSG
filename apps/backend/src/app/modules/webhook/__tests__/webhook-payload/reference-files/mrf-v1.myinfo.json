@@ -1,0 +1,165 @@
+{
+  "webhookBody": {
+    "data": {
+      "formId": "07397d633f25a7101990a758",
+      "submissionId": "<submission ID>",
+      "encryptedContent": "<encrypted content>",
+      "verifiedContent": "<encrypted verified content>",
+      "version": 2.1,
+      "created": "<ISO 8601 timestamp>",
+      "attachmentDownloadUrls": {
+        "5d227719112c68bf45260b91": "<signed S3 URL>"
+      },
+      "paymentContent": {}
+    }
+  },
+  "decryptedContent": {
+    "responses": [
+      {
+        "_id": "862d29803fb4a201e4049eaf",
+        "question": "section question",
+        "answer": "",
+        "isHeader": true,
+        "fieldType": "section"
+      },
+      {
+        "_id": "18039ebc45da5641034b2b2e",
+        "question": "email question",
+        "answer": "respondent@example.com",
+        "fieldType": "email"
+      },
+      {
+        "_id": "66b2f409961f9cdcf23d9467",
+        "question": "mobile question",
+        "answer": "+6598765432",
+        "fieldType": "mobile"
+      },
+      {
+        "_id": "ec9b05c70b9697b413f88153",
+        "question": "homeno question",
+        "answer": "+6561234567",
+        "fieldType": "homeno"
+      },
+      {
+        "_id": "a5e46f990c0d225646981ebb",
+        "question": "number question",
+        "answer": "42",
+        "fieldType": "number"
+      },
+      {
+        "_id": "0edce8bd7e9849c23d9b3b56",
+        "question": "decimal question",
+        "answer": "4.2",
+        "fieldType": "decimal"
+      },
+      {
+        "_id": "ef6828bd25401de6199690fb",
+        "question": "textfield question",
+        "answer": "Short answer",
+        "fieldType": "textfield"
+      },
+      {
+        "_id": "71d8f99dcb3b899031b6b52d",
+        "question": "textarea question",
+        "answer": "Long answer\nwith two lines",
+        "fieldType": "textarea"
+      },
+      {
+        "_id": "6fef48e9837c95970a3b3c39",
+        "question": "dropdown question",
+        "answer": "Option A",
+        "fieldType": "dropdown"
+      },
+      {
+        "_id": "a380afad4cdec929d0343d2e",
+        "question": "country_region question",
+        "answer": "SINGAPORE",
+        "fieldType": "country_region"
+      },
+      {
+        "_id": "1bfaaa9dd58d86a3c3661983",
+        "question": "yes_no question",
+        "answer": "Yes",
+        "fieldType": "yes_no"
+      },
+      {
+        "_id": "8f867fc39ea426b856115a1f",
+        "question": "checkbox question",
+        "answerArray": ["Option A", "Others: Other checkbox answer"],
+        "fieldType": "checkbox"
+      },
+      {
+        "_id": "6b518f5cf48dfb5620de9f84",
+        "question": "radiobutton question",
+        "answer": "Others: Other radio answer",
+        "fieldType": "radiobutton"
+      },
+      {
+        "_id": "5d227719112c68bf45260b91",
+        "question": "attachment question",
+        "answer": "document.pdf",
+        "fieldType": "attachment",
+        "isVisible": true
+      },
+      {
+        "_id": "fe198b9ba2cee8f1e44d99a2",
+        "question": "date question",
+        "answer": "09 Sep 2026",
+        "fieldType": "date"
+      },
+      {
+        "_id": "7f175167a56700acfe54b1fd",
+        "question": "rating question",
+        "answer": "5",
+        "fieldType": "rating"
+      },
+      {
+        "_id": "3127ed49dfc6c9d06d8516a9",
+        "question": "nric question",
+        "answer": "S1234567D",
+        "fieldType": "nric"
+      },
+      {
+        "_id": "900283cd0cc73c22b3b78e84",
+        "question": "table question (Column 1, Column 2)",
+        "answerArray": [
+          ["Row 1 A", "Row 1 B"],
+          ["Row 2 A", "Row 2 B"]
+        ],
+        "fieldType": "table"
+      },
+      {
+        "_id": "4d6a47d7c153c2ea9b4a38fa",
+        "question": "uen question",
+        "answer": "T16LL0604C",
+        "fieldType": "uen"
+      },
+      {
+        "_id": "acd20fc6bf63acee3a31a8ee",
+        "question": "address question",
+        "fieldType": "address",
+        "answerArray": [
+          "10",
+          "Main Street",
+          "The Building",
+          "05",
+          "09",
+          "123456"
+        ]
+      },
+      {
+        "_id": "79b52af3ae36cd695beebe40",
+        "question": "signature question",
+        "answerArray": ["draw", "[[[1,2,0.5]]]"],
+        "fieldType": "signature"
+      },
+      {
+        "_id": "e90fd073c28bfc0191456137",
+        "question": "optional question that the respondent leaves blank",
+        "answer": "",
+        "fieldType": "textfield"
+      }
+    ],
+    "verified": { "uinFin": "S1234567D" }
+  }
+}
