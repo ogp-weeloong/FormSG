@@ -31,6 +31,7 @@ import {
   createTestApp,
   stubExternalServices,
   submitMrfFormAndCaptureWebhook,
+  submitStorageFormAndCaptureWebhook,
 } from './helpers/submission'
 
 jest.mock('axios')
@@ -158,5 +159,43 @@ describe('webhook payload', () => {
 
       await expectToMatchReferenceFile(`mrf-v1.${login}.json`, content)
     })
+  })
+
+  describe('storage mode form, V1 format', () => {
+    it.each<Login>(['no-login', 'singpass', 'corppass', 'myinfo'])(
+      'sends the reference payload (%s)',
+      async (login) => {
+        const formKeys = sdk.crypto.generate()
+        const { form } = await dbHandler.insertEncryptForm({
+          formId: new ObjectId(FORM_ID) as never,
+          formOptions: {
+            status: FormStatus.Public,
+            hasCaptcha: false,
+            ...loginFormOptions(login),
+            publicKey: formKeys.publicKey,
+            form_fields: buildFormFields(COVERED_FIELD_TYPES),
+            webhook: { url: OTHER_WEBHOOK_URL, isRetryEnabled: false },
+          } as never,
+        })
+
+        const webhookBody = await submitStorageFormAndCaptureWebhook({
+          app,
+          formId: FORM_ID,
+          // The browser receives the form fields as JSON.
+          formFields: JSON.parse(
+            JSON.stringify(form.form_fields),
+          ) as FormFieldDto[],
+          formInputs: buildFormInputs(COVERED_FIELD_TYPES),
+          cookies: await logIn(login, FORM_ID),
+        })
+        const decryptedContent = sdk.crypto.decrypt(
+          formKeys.secretKey,
+          webhookBody.data as never,
+        )
+        const content = toReferenceContent({ webhookBody, decryptedContent })
+
+        await expectToMatchReferenceFile(`storage-v1.${login}.json`, content)
+      },
+    )
   })
 })
