@@ -118,34 +118,37 @@ const waitFor = async (isDone: () => Promise<boolean> | boolean) => {
   }
 }
 
-/**
- * Submits the first step of an MRF form the way the respondent's browser
- * does, then returns the body of the webhook that the backend sends.
- */
-export const submitMrfFormAndCaptureWebhook = async ({
-  app,
-  formId,
-  formFields,
-  formInputs,
-  cookies,
-}: {
+interface SubmissionArgs {
   app: Express
   formId: string
   formFields: FormFieldDto[]
   formInputs: Record<string, unknown>
   cookies: string[]
-}): Promise<{ data: Record<string, unknown> }> => {
-  const formData = createClearSubmissionWithVirusScanningFormDataV4(
-    {
-      formFields,
-      formInputs: formInputs as FormFieldValues,
-      version: MULTIRESPONDENT_FORM_SUBMISSION_VERSION,
-    },
-    [{ fieldId: ATTACHMENT_FIELD_ID, quarantineBucketKey: QUARANTINE_KEY }],
-  )
+}
 
+type WebhookBody = { data: Record<string, unknown> }
+
+const QUARANTINE_MAP = [
+  { fieldId: ATTACHMENT_FIELD_ID, quarantineBucketKey: QUARANTINE_KEY },
+]
+
+/**
+ * Posts the submission as the respondent's browser does, then returns the
+ * body of the webhook that the backend sends.
+ */
+const postAndCaptureWebhook = async ({
+  app,
+  path,
+  formData,
+  cookies,
+}: {
+  app: Express
+  path: string
+  formData: FormData
+  cookies: string[]
+}): Promise<WebhookBody> => {
   const response = await session(app)
-    .post(`/forms/${formId}/submissions/multirespondent`)
+    .post(path)
     .query({ captchaResponse: 'null' })
     .set('Cookie', cookies)
     .field('body', formData.get('body') as string)
@@ -162,5 +165,27 @@ export const submitMrfFormAndCaptureWebhook = async ({
 
   const posts = jest.mocked(axios).post.mock.calls
   expect(posts).toHaveLength(1)
-  return posts[0][1] as { data: Record<string, unknown> }
+  return posts[0][1] as WebhookBody
 }
+
+/** Submits the first step of an MRF form. */
+export const submitMrfFormAndCaptureWebhook = ({
+  app,
+  formId,
+  formFields,
+  formInputs,
+  cookies,
+}: SubmissionArgs): Promise<WebhookBody> =>
+  postAndCaptureWebhook({
+    app,
+    path: `/forms/${formId}/submissions/multirespondent`,
+    formData: createClearSubmissionWithVirusScanningFormDataV4(
+      {
+        formFields,
+        formInputs: formInputs as FormFieldValues,
+        version: MULTIRESPONDENT_FORM_SUBMISSION_VERSION,
+      },
+      QUARANTINE_MAP,
+    ),
+    cookies,
+  })
