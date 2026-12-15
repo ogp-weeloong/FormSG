@@ -1,0 +1,33 @@
+name: Webhook consumers OK
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - apps/backend/src/app/modules/webhook/__tests__/webhook-payload/reference-files/**
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  set_status:
+    # A PR from a fork gets a read-only token, so the job cannot comment or set a status.
+    if: >-
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, 'OK'))
+    concurrency:
+      group: webhook-consumers-ok-${{ github.event.pull_request.number || github.event.issue.number }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - run: node .github/scripts/webhook-consumers-ok.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
