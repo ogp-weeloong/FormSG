@@ -22,9 +22,11 @@ key `uinFin` became `uinFin (Step 1)`.
 The `reference-files` directory holds one file per payload format and login
 type.
 
-| File                   | Form | Payload format | Login |
-| ---------------------- | ---- | -------------- | ----- |
-| `mrf-v4.no-login.json` | MRF  | V4             | None  |
+| File                   | Form | Payload format | Login               |
+| ---------------------- | ---- | -------------- | ------------------- |
+| `mrf-v4.no-login.json` | MRF  | V4             | None                |
+| `mrf-v4.myinfo.json`   | MRF  | V4             | Singpass (Myinfo)   |
+| `mrf-v4.corppass.json` | MRF  | V4             | Singpass (Corppass) |
 
 Each file has two keys.
 
@@ -42,6 +44,8 @@ runs, e.g. `<submission ID>`.
   The children field is the exception. See [Limits](#limits).
 - One optional field that the respondent leaves blank.
 - For an MRF form, a workflow with two steps. The test submits the first step.
+- For a form with login, the setting that collects the respondent's NRIC, FIN
+  or UEN. Without it, the payload holds none of them.
 
 `helpers/form.ts` defines the fields and the answers.
 

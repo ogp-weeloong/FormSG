@@ -1,0 +1,330 @@
+{
+  "webhookBody": {
+    "data": {
+      "formId": "07397d633f25a7101990a758",
+      "submissionId": "<submission ID>",
+      "encryptedContent": "<encrypted content>",
+      "encryptedSubmissionSecretKey": "<encrypted submission secret key>",
+      "formFields": {
+        "862d29803fb4a201e4049eaf": {
+          "question": "section question",
+          "fieldType": "section"
+        },
+        "011b9cd708f0f8c6fb30fe98": {
+          "question": "statement question",
+          "fieldType": "statement"
+        },
+        "18039ebc45da5641034b2b2e": {
+          "question": "email question",
+          "fieldType": "email"
+        },
+        "66b2f409961f9cdcf23d9467": {
+          "question": "mobile question",
+          "fieldType": "mobile"
+        },
+        "ec9b05c70b9697b413f88153": {
+          "question": "homeno question",
+          "fieldType": "homeno"
+        },
+        "a5e46f990c0d225646981ebb": {
+          "question": "number question",
+          "fieldType": "number"
+        },
+        "0edce8bd7e9849c23d9b3b56": {
+          "question": "decimal question",
+          "fieldType": "decimal"
+        },
+        "a6ca44a679739e8394e15703": {
+          "question": "image question",
+          "fieldType": "image"
+        },
+        "ef6828bd25401de6199690fb": {
+          "question": "textfield question",
+          "fieldType": "textfield"
+        },
+        "71d8f99dcb3b899031b6b52d": {
+          "question": "textarea question",
+          "fieldType": "textarea"
+        },
+        "6fef48e9837c95970a3b3c39": {
+          "question": "dropdown question",
+          "fieldType": "dropdown"
+        },
+        "a380afad4cdec929d0343d2e": {
+          "question": "country_region question",
+          "fieldType": "country_region"
+        },
+        "1bfaaa9dd58d86a3c3661983": {
+          "question": "yes_no question",
+          "fieldType": "yes_no"
+        },
+        "8f867fc39ea426b856115a1f": {
+          "question": "checkbox question",
+          "fieldType": "checkbox"
+        },
+        "6b518f5cf48dfb5620de9f84": {
+          "question": "radiobutton question",
+          "fieldType": "radiobutton"
+        },
+        "5d227719112c68bf45260b91": {
+          "question": "attachment question",
+          "fieldType": "attachment"
+        },
+        "fe198b9ba2cee8f1e44d99a2": {
+          "question": "date question",
+          "fieldType": "date"
+        },
+        "7f175167a56700acfe54b1fd": {
+          "question": "rating question",
+          "fieldType": "rating"
+        },
+        "3127ed49dfc6c9d06d8516a9": {
+          "question": "nric question",
+          "fieldType": "nric"
+        },
+        "900283cd0cc73c22b3b78e84": {
+          "question": "table question",
+          "fieldType": "table",
+          "subFields": {
+            "d7b9da9b7fd2a57b7089fd5a": { "question": "Column 1" },
+            "3eb69b910e40fa30af58a81b": { "question": "Column 2" }
+          }
+        },
+        "4d6a47d7c153c2ea9b4a38fa": {
+          "question": "uen question",
+          "fieldType": "uen"
+        },
+        "acd20fc6bf63acee3a31a8ee": {
+          "question": "address question",
+          "fieldType": "address"
+        },
+        "79b52af3ae36cd695beebe40": {
+          "question": "signature question",
+          "fieldType": "signature"
+        },
+        "e90fd073c28bfc0191456137": {
+          "question": "optional question that the respondent leaves blank",
+          "fieldType": "textfield"
+        }
+      },
+      "verifiedContent": "<encrypted verified content>",
+      "version": 4,
+      "created": "<ISO 8601 timestamp>",
+      "attachmentDownloadUrls": {
+        "5d227719112c68bf45260b91": "<signed S3 URL>"
+      },
+      "paymentContent": {},
+      "workflowContent": {
+        "workflow": [
+          {
+            "emails": [],
+            "_id": "02729892380d4389549fb6ec",
+            "workflow_type": "static",
+            "edit": [
+              "862d29803fb4a201e4049eaf",
+              "011b9cd708f0f8c6fb30fe98",
+              "18039ebc45da5641034b2b2e",
+              "66b2f409961f9cdcf23d9467",
+              "ec9b05c70b9697b413f88153",
+              "a5e46f990c0d225646981ebb",
+              "0edce8bd7e9849c23d9b3b56",
+              "a6ca44a679739e8394e15703",
+              "ef6828bd25401de6199690fb",
+              "71d8f99dcb3b899031b6b52d",
+              "6fef48e9837c95970a3b3c39",
+              "a380afad4cdec929d0343d2e",
+              "1bfaaa9dd58d86a3c3661983",
+              "8f867fc39ea426b856115a1f",
+              "6b518f5cf48dfb5620de9f84",
+              "5d227719112c68bf45260b91",
+              "fe198b9ba2cee8f1e44d99a2",
+              "7f175167a56700acfe54b1fd",
+              "3127ed49dfc6c9d06d8516a9",
+              "900283cd0cc73c22b3b78e84",
+              "4d6a47d7c153c2ea9b4a38fa",
+              "acd20fc6bf63acee3a31a8ee",
+              "79b52af3ae36cd695beebe40",
+              "e90fd073c28bfc0191456137"
+            ]
+          },
+          {
+            "emails": ["approver@example.com"],
+            "_id": "c1e4b373819dd5c74cd1523b",
+            "workflow_type": "static",
+            "edit": []
+          }
+        ],
+        "workflowStep": 0,
+        "submittedSteps": [
+          {
+            "isApproval": false,
+            "submittedAt": "<ISO 8601 timestamp>",
+            "nextStepRecipientEmails": ["approver@example.com"]
+          }
+        ]
+      }
+    }
+  },
+  "decryptedContent": {
+    "submissionSecretKey": "<submission secret key>",
+    "responses": {
+      "18039ebc45da5641034b2b2e": {
+        "fieldType": "email",
+        "answer": { "value": "respondent@example.com" },
+        "provenance": {},
+        "question": "email question"
+      },
+      "66b2f409961f9cdcf23d9467": {
+        "fieldType": "mobile",
+        "answer": { "value": "+6598765432" },
+        "provenance": {},
+        "question": "mobile question"
+      },
+      "ec9b05c70b9697b413f88153": {
+        "fieldType": "homeno",
+        "answer": { "value": "+6561234567" },
+        "provenance": {},
+        "question": "homeno question"
+      },
+      "a5e46f990c0d225646981ebb": {
+        "fieldType": "number",
+        "answer": { "value": "42" },
+        "provenance": {},
+        "question": "number question"
+      },
+      "0edce8bd7e9849c23d9b3b56": {
+        "fieldType": "decimal",
+        "answer": { "value": "4.2" },
+        "provenance": {},
+        "question": "decimal question"
+      },
+      "ef6828bd25401de6199690fb": {
+        "fieldType": "textfield",
+        "answer": { "value": "Short answer" },
+        "provenance": {},
+        "question": "textfield question"
+      },
+      "71d8f99dcb3b899031b6b52d": {
+        "fieldType": "textarea",
+        "answer": { "value": "Long answer\nwith two lines" },
+        "provenance": {},
+        "question": "textarea question"
+      },
+      "6fef48e9837c95970a3b3c39": {
+        "fieldType": "dropdown",
+        "answer": { "value": "Option A" },
+        "provenance": {},
+        "question": "dropdown question"
+      },
+      "a380afad4cdec929d0343d2e": {
+        "fieldType": "country_region",
+        "answer": { "value": "SINGAPORE" },
+        "provenance": {},
+        "question": "country_region question"
+      },
+      "1bfaaa9dd58d86a3c3661983": {
+        "fieldType": "yes_no",
+        "answer": { "value": "Yes" },
+        "provenance": {},
+        "question": "yes_no question"
+      },
+      "8f867fc39ea426b856115a1f": {
+        "fieldType": "checkbox",
+        "answer": {
+          "value": ["Option A", "!!FORMSG_INTERNAL_CHECKBOX_OTHERS_VALUE!!"],
+          "othersInput": "Other checkbox answer"
+        },
+        "provenance": {},
+        "question": "checkbox question"
+      },
+      "6b518f5cf48dfb5620de9f84": {
+        "fieldType": "radiobutton",
+        "answer": { "value": "Other radio answer", "isOthersInput": true },
+        "provenance": {},
+        "question": "radiobutton question"
+      },
+      "5d227719112c68bf45260b91": {
+        "fieldType": "attachment",
+        "answer": {
+          "value": "document.pdf",
+          "hasBeenScanned": true,
+          "md5Hash": "36d7899e099b7ddb200247306171abfd"
+        },
+        "provenance": {},
+        "question": "attachment question"
+      },
+      "fe198b9ba2cee8f1e44d99a2": {
+        "fieldType": "date",
+        "answer": { "value": "09/09/2026" },
+        "provenance": {},
+        "question": "date question"
+      },
+      "7f175167a56700acfe54b1fd": {
+        "fieldType": "rating",
+        "answer": { "value": "5" },
+        "provenance": {},
+        "question": "rating question"
+      },
+      "3127ed49dfc6c9d06d8516a9": {
+        "fieldType": "nric",
+        "answer": { "value": "S1234567D" },
+        "provenance": {},
+        "question": "nric question"
+      },
+      "900283cd0cc73c22b3b78e84": {
+        "fieldType": "table",
+        "answer": {
+          "<row ID 1>": {
+            "rowNum": 0,
+            "value": {
+              "d7b9da9b7fd2a57b7089fd5a": "Row 1 A",
+              "3eb69b910e40fa30af58a81b": "Row 1 B"
+            }
+          },
+          "<row ID 2>": {
+            "rowNum": 1,
+            "value": {
+              "d7b9da9b7fd2a57b7089fd5a": "Row 2 A",
+              "3eb69b910e40fa30af58a81b": "Row 2 B"
+            }
+          }
+        },
+        "provenance": {},
+        "question": "table question",
+        "subFields": {
+          "d7b9da9b7fd2a57b7089fd5a": { "question": "Column 1" },
+          "3eb69b910e40fa30af58a81b": { "question": "Column 2" }
+        }
+      },
+      "4d6a47d7c153c2ea9b4a38fa": {
+        "fieldType": "uen",
+        "answer": { "value": "T16LL0604C" },
+        "provenance": {},
+        "question": "uen question"
+      },
+      "acd20fc6bf63acee3a31a8ee": {
+        "fieldType": "address",
+        "answer": {
+          "postalCode": { "value": "123456" },
+          "blockNumber": { "value": "10" },
+          "streetName": { "value": "Main Street" },
+          "buildingName": { "value": "The Building" },
+          "levelNumber": { "value": "05" },
+          "unitNumber": { "value": "09" }
+        },
+        "provenance": {},
+        "question": "address question"
+      },
+      "79b52af3ae36cd695beebe40": {
+        "fieldType": "signature",
+        "answer": { "value": [[[1, 2, 0.5]]], "type": "draw" },
+        "provenance": {},
+        "question": "signature question"
+      }
+    },
+    "verified": {
+      "cpUen (Step 1)": "T16LL0604C",
+      "cpUid (Step 1)": "S1234567D"
+    }
+  }
+}
