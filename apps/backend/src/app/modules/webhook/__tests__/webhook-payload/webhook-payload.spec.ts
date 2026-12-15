@@ -61,58 +61,72 @@ describe('webhook payload', () => {
     )
   })
 
+  /**
+   * Submits the first step of an MRF form, then returns the content to
+   * compare with a reference file.
+   */
+  const sendMrfFirstStep = async ({
+    login,
+    webhook,
+    workflowStepCount,
+    decrypt,
+  }: {
+    login: Login
+    webhook: { url: string; webhookFormat?: FormWebhookFormat }
+    workflowStepCount: 1 | 2
+    decrypt: (formSecretKey: string, data: never) => unknown
+  }) => {
+    const formKeys = sdk.crypto.generate()
+    const fields = buildFormFields(COVERED_FIELD_TYPES)
+    const workflow = [
+      {
+        _id: WORKFLOW_STEP_IDS[0],
+        workflow_type: WorkflowType.Static,
+        emails: [],
+        edit: fields.map((field) => field._id),
+      },
+      {
+        _id: WORKFLOW_STEP_IDS[1],
+        workflow_type: WorkflowType.Static,
+        emails: [NEXT_STEP_EMAIL],
+        edit: [],
+      },
+    ]
+    const { form } = await dbHandler.insertMultirespondentForm({
+      formId: new ObjectId(FORM_ID) as never,
+      formOptions: {
+        status: FormStatus.Public,
+        hasCaptcha: false,
+        ...loginFormOptions(login),
+        publicKey: formKeys.publicKey,
+        form_fields: fields,
+        workflow: workflow.slice(0, workflowStepCount),
+        webhook: { ...webhook, isRetryEnabled: false },
+      } as never,
+    })
+
+    const webhookBody = await submitMrfFormAndCaptureWebhook({
+      app,
+      formId: FORM_ID,
+      // The browser receives the form fields as JSON.
+      formFields: JSON.parse(
+        JSON.stringify(form.form_fields),
+      ) as FormFieldDto[],
+      formInputs: buildFormInputs(COVERED_FIELD_TYPES),
+      cookies: await logIn(login, FORM_ID),
+    })
+    const decryptedContent = decrypt(
+      formKeys.secretKey,
+      webhookBody.data as never,
+    )
+    return toReferenceContent({ webhookBody, decryptedContent })
+  }
+
+  // An MRF form does not support Singpass login without Myinfo.
+  const MRF_LOGINS: Login[] = ['no-login', 'myinfo', 'corppass']
+
   describe('MRF form, V4 format', () => {
-    const sendFirstStep = async (
-      login: Login,
-      webhook: { url: string; webhookFormat?: FormWebhookFormat },
-    ) => {
-      const formKeys = sdk.crypto.generate()
-      const fields = buildFormFields(COVERED_FIELD_TYPES)
-      const { form } = await dbHandler.insertMultirespondentForm({
-        formId: new ObjectId(FORM_ID) as never,
-        formOptions: {
-          status: FormStatus.Public,
-          hasCaptcha: false,
-          ...loginFormOptions(login),
-          publicKey: formKeys.publicKey,
-          form_fields: fields,
-          workflow: [
-            {
-              _id: WORKFLOW_STEP_IDS[0],
-              workflow_type: WorkflowType.Static,
-              emails: [],
-              edit: fields.map((field) => field._id),
-            },
-            {
-              _id: WORKFLOW_STEP_IDS[1],
-              workflow_type: WorkflowType.Static,
-              emails: [NEXT_STEP_EMAIL],
-              edit: [],
-            },
-          ],
-          webhook: { ...webhook, isRetryEnabled: false },
-        } as never,
-      })
-
-      const webhookBody = await submitMrfFormAndCaptureWebhook({
-        app,
-        formId: FORM_ID,
-        // The browser receives the form fields as JSON.
-        formFields: JSON.parse(
-          JSON.stringify(form.form_fields),
-        ) as FormFieldDto[],
-        formInputs: buildFormInputs(COVERED_FIELD_TYPES),
-        cookies: await logIn(login, FORM_ID),
-      })
-      const decryptedContent = sdk.cryptoV4.decrypt(
-        formKeys.secretKey,
-        webhookBody.data as never,
-      )
-      return toReferenceContent({ webhookBody, decryptedContent })
-    }
-
-    // An MRF form does not support Singpass login without Myinfo.
-    describe.each<Login>(['no-login', 'myinfo', 'corppass'])('%s', (login) => {
+    describe.each(MRF_LOGINS)('%s', (login) => {
       it.each([
         ['a Plumber webhook URL', { url: PLUMBER_WEBHOOK_URL }],
         [
@@ -120,10 +134,29 @@ describe('webhook payload', () => {
           { url: OTHER_WEBHOOK_URL, webhookFormat: 'v4' as const },
         ],
       ])('sends the reference payload to %s', async (_, webhook) => {
-        const content = await sendFirstStep(login, webhook)
+        const content = await sendMrfFirstStep({
+          login,
+          webhook,
+          workflowStepCount: 2,
+          decrypt: sdk.cryptoV4.decrypt,
+        })
 
         await expectToMatchReferenceFile(`mrf-v4.${login}.json`, content)
       })
+    })
+  })
+
+  describe('MRF form, V1 format', () => {
+    it.each(MRF_LOGINS)('sends the reference payload (%s)', async (login) => {
+      const content = await sendMrfFirstStep({
+        login,
+        webhook: { url: OTHER_WEBHOOK_URL, webhookFormat: 'v1' },
+        // The backend sends V1 only when the workflow has one step.
+        workflowStepCount: 1,
+        decrypt: sdk.crypto.decrypt,
+      })
+
+      await expectToMatchReferenceFile(`mrf-v1.${login}.json`, content)
     })
   })
 })
