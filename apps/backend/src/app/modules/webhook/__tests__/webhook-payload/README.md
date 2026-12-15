@@ -66,23 +66,50 @@ runs, e.g. `<submission ID>`.
 The webhook payload differs from a reference file.
 
 1. Decide whether the change is intended. If it is not, fix the code.
-2. If it is intended, update the reference files:
+2. If it is intended, open a webhook payload test PR.
+
+## Webhook payload test PR
+
+A webhook payload test PR shows webhook consumers the exact payload change
+before it ships. It changes only reference files.
+
+1. Create a branch from your code PR's branch.
+2. Update the reference files:
 
    ```sh
    UPDATE_WEBHOOK_REFERENCE_FILES=true pnpm test:backend webhook-payload.spec
    ```
 
-3. Review the diff of each reference file. It shows the change that webhook
-   consumers receive.
+3. Commit only the reference files.
+4. Open a PR against your code PR's branch.
+5. Send the PR link to each webhook consumer that the change affects.
+6. Wait for the `Webhook consumers OK` status to pass.
+7. Merge the webhook payload test PR into your code PR's branch. Then merge
+   your code PR.
+
+The test fails on your code PR until step 7.
 
 `jest -u` does not update a reference file.
+
+### `Webhook consumers OK` status
+
+A workflow sets this status on a PR that changes only reference files.
+
+- The status is pending until a webhook consumer comments "OK".
+- The workflow treats an account without write access to this repo as a
+  webhook consumer.
+- A new push sets the status back to pending.
+- The status does not block the merge.
+
+The workflow also adds the `webhook-payload` label, so a webhook consumer can
+find these PRs.
 
 ## When you add a field type
 
 The test fails until the form holds the new field type.
 
 1. Add the field type and its answer to `helpers/form.ts`.
-2. Update the reference files with the command above.
+2. Open a webhook payload test PR.
 
 ## Limits
 
