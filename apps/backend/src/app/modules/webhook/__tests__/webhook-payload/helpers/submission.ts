@@ -127,11 +127,13 @@ export const submitMrfFormAndCaptureWebhook = async ({
   formId,
   formFields,
   formInputs,
+  cookies,
 }: {
   app: Express
   formId: string
   formFields: FormFieldDto[]
   formInputs: Record<string, unknown>
+  cookies: string[]
 }): Promise<{ data: Record<string, unknown> }> => {
   const formData = createClearSubmissionWithVirusScanningFormDataV4(
     {
@@ -145,6 +147,7 @@ export const submitMrfFormAndCaptureWebhook = async ({
   const response = await session(app)
     .post(`/forms/${formId}/submissions/multirespondent`)
     .query({ captchaResponse: 'null' })
+    .set('Cookie', cookies)
     .field('body', formData.get('body') as string)
     .attach(ATTACHMENT_FILE_NAME, Buffer.alloc(0), ATTACHMENT_FIELD_ID)
   expect(response.body).toMatchObject({ submissionId: expect.any(String) })

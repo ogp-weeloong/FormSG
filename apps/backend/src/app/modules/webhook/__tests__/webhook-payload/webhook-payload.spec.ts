@@ -22,6 +22,7 @@ import {
   NEXT_STEP_EMAIL,
   WORKFLOW_STEP_IDS,
 } from './helpers/form'
+import { Login, logIn, loginFormOptions } from './helpers/login'
 import {
   expectToMatchReferenceFile,
   toReferenceContent,
@@ -61,10 +62,10 @@ describe('webhook payload', () => {
   })
 
   describe('MRF form, V4 format', () => {
-    const sendFirstStep = async (webhook: {
-      url: string
-      webhookFormat?: FormWebhookFormat
-    }) => {
+    const sendFirstStep = async (
+      login: Login,
+      webhook: { url: string; webhookFormat?: FormWebhookFormat },
+    ) => {
       const formKeys = sdk.crypto.generate()
       const fields = buildFormFields(COVERED_FIELD_TYPES)
       const { form } = await dbHandler.insertMultirespondentForm({
@@ -72,6 +73,7 @@ describe('webhook payload', () => {
         formOptions: {
           status: FormStatus.Public,
           hasCaptcha: false,
+          ...loginFormOptions(login),
           publicKey: formKeys.publicKey,
           form_fields: fields,
           workflow: [
@@ -100,6 +102,7 @@ describe('webhook payload', () => {
           JSON.stringify(form.form_fields),
         ) as FormFieldDto[],
         formInputs: buildFormInputs(COVERED_FIELD_TYPES),
+        cookies: await logIn(login, FORM_ID),
       })
       const decryptedContent = sdk.cryptoV4.decrypt(
         formKeys.secretKey,
@@ -108,16 +111,19 @@ describe('webhook payload', () => {
       return toReferenceContent({ webhookBody, decryptedContent })
     }
 
-    it.each([
-      ['a Plumber webhook URL', { url: PLUMBER_WEBHOOK_URL }],
-      [
-        'any other webhook URL',
-        { url: OTHER_WEBHOOK_URL, webhookFormat: 'v4' as const },
-      ],
-    ])('sends the reference payload to %s (no login)', async (_, webhook) => {
-      const content = await sendFirstStep(webhook)
+    // An MRF form does not support Singpass login without Myinfo.
+    describe.each<Login>(['no-login', 'myinfo', 'corppass'])('%s', (login) => {
+      it.each([
+        ['a Plumber webhook URL', { url: PLUMBER_WEBHOOK_URL }],
+        [
+          'any other webhook URL',
+          { url: OTHER_WEBHOOK_URL, webhookFormat: 'v4' as const },
+        ],
+      ])('sends the reference payload to %s', async (_, webhook) => {
+        const content = await sendFirstStep(login, webhook)
 
-      await expectToMatchReferenceFile('mrf-v4.no-login.json', content)
+        await expectToMatchReferenceFile(`mrf-v4.${login}.json`, content)
+      })
     })
   })
 })
